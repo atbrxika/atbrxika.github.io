@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>配信アーカイブまとめ</title>
+
+<style>
+:root {
+  --main: #1e90ff;
+  --accent: #778899;
+  --main-light: #e6f2ff;
+  --accent-light: #d8dde3;
+}
+
+/* 全体 */
+body {
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic", sans-serif;
+  background: #f5f9ff;
+  padding: 20px; /* ← 32px → 20px に */
+  margin: 0;
+  line-height: 1.7; /* ゆとり少し減 */
+}
+
+/* タイトル */
+h1 {
+  color: var(--main);
+  font-size: 26px; /* 30px → 26px */
+  margin-bottom: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* 検索ボックス */
+#search {
+  width: 100%;
+  padding: 12px; /* 16px → 12px */
+  font-size: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  outline: none;
+  margin: 0 auto 22px auto;
+  display: block;
+  max-width: 520px; /* 620px → 520px */
+  color: var(--accent);
+}
+
+#search:focus {
+  background: var(--accent-light);
+}
+
+/* カード */
+.stream-card {
+  background: white;
+  padding: 18px; /* 24px → 18px */
+  margin: 0 auto 22px auto;
+  border-radius: 16px; /* 20px → 16px */
+  border-left: 8px solid var(--main); /* 太さ控えめ */
+  box-shadow: 0 4px 12px rgba(119,136,153,0.16); /* 柔らかめで軽く */
+  max-width: 540px; /* 650px → 540px（ほどよくコンパクト） */
+}
+
+/* カードタイトル */
+.stream-card h3 {
+  margin: 0 0 10px 0;
+  font-size: 19px; /* 22px → 19px */
+  font-weight: 600;
+  color: #222;
+}
+
+/* 日付 */
+.stream-date {
+  font-size: 13px; /* 15px → 13px */
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+/* アーカイブリンク */
+a {
+  color: var(--main);
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 15px; /* 16px → 15px */
+}
+
+/* タグ */
+.tags {
+  margin-top: 12px;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--main-light);
+  color: var(--accent);
+  padding: 5px 10px; /* 少し縮小 */
+  border-radius: 10px;
+  font-size: 13px; /* 14px → 13px */
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>配信アーカイブまとめ</h1>
+
+<input type="text" id="search" placeholder="キーワードで検索（タイトル・タグ）" />
+
+<div id="stream-list"></div>
+
+<script>
+// ====== データ ======
+const streams = [
+  {
+    title: "雑談：最近の出来事まとめ",
+    date: "2025-02-10",
+    url: "https://example.com/archive1",
+    tags: ["雑談", "近況", "のんびり"]
+  },
+  {
+    title: "ゲーム実況：○○に挑戦！",
+    date: "2025-02-05",
+    url: "https://example.com/archive2",
+    tags: ["ゲーム", "挑戦", "初見プレイ"]
+  },
+  {
+    title: "歌枠：リクエストたくさんありがとう",
+    date: "2025-01-30",
+    url: "https://example.com/archive3",
+    tags: ["歌", "リクエスト", "音楽"]
+  }
+];
+
+// ====== カード生成 ======
+function createStreamCard(stream) {
+  return `
+    <div class="stream-card">
+      <h3>${stream.title}</h3>
+      <div class="stream-date">${stream.date}</div>
+      <a href="${stream.url}" target="_blank">▶ アーカイブを見る</a>
+      <div class="tags">
+        ${stream.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+// ====== 表示更新 ======
+function renderList(list) {
+  document.getElementById("stream-list").innerHTML = list
+    .map(createStreamCard)
+    .join("");
+}
+
+// 初期表示
+renderList(streams);
+
+// ====== 検索機能 ======
+document.getElementById("search").addEventListener("input", (e) => {
+  const keyword = e.target.value.toLowerCase();
+
+  const filtered = streams.filter(stream =>
+    stream.title.toLowerCase().includes(keyword) ||
+    stream.tags.some(tag => tag.toLowerCase().includes(keyword))
+  );
+
+  renderList(filtered);
+});
+</script>
+
+</body>
+</html>
